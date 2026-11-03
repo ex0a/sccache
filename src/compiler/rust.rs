@@ -4665,7 +4665,8 @@ foo.rs:
                     "--crate-type",
                     "lib",
                 ],
-                &[],
+                // As for a real rustc, which reads the value from the environment.
+                &[("Y".into(), val.clone())],
                 &[("Y", val)],
                 nothing,
                 MockStorage::new(None, false).with_basedirs(vec![basedir(&root)]),
