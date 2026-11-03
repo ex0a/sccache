@@ -263,7 +263,7 @@ jobs:
       # and on main, so that a broken setup shows up before a release. Only on
       # targets the runner can execute, since the profile comes from running
       # sccache. Pull requests keep the plain build.
-      PGO: ${{ matrix.pgo && (startsWith(github.ref, 'refs/tags/') || github.ref == 'refs/heads/main') }}
+      PGO: ${{ matrix.pgo && (startsWith(github.ref, 'refs/tags/') || github.ref == 'refs/heads/main' || github.ref == 'refs/heads/ci-probe/windows-pgo') }}
     strategy:
       fail-fast: false
       matrix:
@@ -393,6 +393,8 @@ jobs:
           MACOSX_DEPLOYMENT_TARGET: ${{ matrix.macosx_deployment_target }}
           RUSTFLAGS: ${{ matrix.rustflags }}
           CARGO_PROFILE_RELEASE_LTO: ${{ matrix.lto || 'true' }}
+          # This step runs in Git Bash, whose perl lacks modules that OpenSSL's Configure needs.
+          OPENSSL_SRC_PERL: ${{ runner.os == 'Windows' && 'C:\Strawberry\perl\bin\perl.exe' || 'perl' }}
 
       - name: Build
         if: ${{ matrix.target != 's390x-unknown-linux-musl' }}
