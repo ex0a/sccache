@@ -393,6 +393,8 @@ jobs:
           MACOSX_DEPLOYMENT_TARGET: ${{ matrix.macosx_deployment_target }}
           RUSTFLAGS: ${{ matrix.rustflags }}
           CARGO_PROFILE_RELEASE_LTO: ${{ matrix.lto || 'true' }}
+          # This step runs in Git Bash, whose perl lacks modules that OpenSSL's Configure needs.
+          OPENSSL_SRC_PERL: ${{ runner.os == 'Windows' && 'C:\Strawberry\perl\bin\perl.exe' || 'perl' }}
 
       - name: Build
         if: ${{ matrix.target != 's390x-unknown-linux-musl' }}
